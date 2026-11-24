@@ -18,7 +18,7 @@ Anyway, I'm looking for 2-3 people with one or more of the following qualities:
 - Interest in designing, deploying, and marketing a web survey to crowdsource annotations (see section 3 of: <https://lelele.io/thesis.pdf> (which, to be clear, was not written by me))
 - The time to help curate a diverse dataset of audio samples, and help sort through user-submitted annotations
 
-If you're interested or want to discuss the idea further, feel free to reach out on Piazza, over email (ar312@rice.edu), or on Discord (@tonydangermouse)
+If you're interested or want to discuss the idea further, feel free to reach out on Piazza, over email (<ar312@rice.edu>), or on Discord (@tonydangermouse)
 
 The rest of this document is just a mind dump of my idea(s), which I typed out on a road-trip.
 
