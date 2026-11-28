@@ -63,6 +63,20 @@ This idea is similar, but significantly more advanced than what the Bliss-rs pro
 
 Using a transformer (or other attention mechanism) for the head may prove beneficial since, like with words are in understanding the meaning of text, some sounds (or parts of a song) are more important than others in contributing to the feel of a song
 
+- [x] After running the current chunkwise model through the full pipeline, try four attention-pooling heads plus mean pooling. Compare embedding quality, inference memory, and latency against the current model.
+- [ ] Check whether the current model can overfit a small, consistent set of triplets before attributing limited accuracy to model capacity.
+- [x] Compare two versus three GRU layers, including inference cost.
+  - doesn't seem much better, and results in another like 100k parameters
+- [x] try a much deeper CNN frontend
+- [x] Compare wider CNN kernels: `(31, 31)`, `(63, 15)`, and `(15, 39)`
+  against the current `(5, 5)` baseline. With stride 2, the wider pairs each
+  have a 91-sample receptive field, but differ in computation and how temporal
+  filters are distributed across channels.
+- [x] try reducing the final embedding size again
+- [x] try removing the normalization step
+- [ ] try setting amsgrad=True for the optimizer
+- [x] try using GELU in attention instead of Tanh (maybe try this again)
+
 ## Design considerations (Open Questions / things to test)
 
 Should the window (inputs to the CNN encoder) be a sliding window (segments slightly overlap with each other) or chunked (no overlap)?
@@ -91,7 +105,7 @@ What should the actual inputs to the model be?
 
 - either the raw audio samples, or
 - Something like <https://en.wikipedia.org/wiki/Mel-frequency_cepstrum> components, or
-- even the features currently generated and used by MECOMP-analysis (this would eliminate the need for a CNN encoder, and allow for a much much simpler model (on second thought, this might be good as the proof of concept since small models are easy to train)
+- even the features currently generated and used by MECOMP-analysis (this would eliminate the need for a CNN encoder, and allow for a much much simpler model (on second thought, this might be good as the proof of concept since small models are easy to train))
 
 Should an ensemble be used for the encoder?
 
